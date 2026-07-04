@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理后台｜OPCWise</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .admin-wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+      .login-box { max-width: 400px; margin: 80px auto; padding: 36px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+      .login-box h2 { margin: 0 0 24px; font-size: 22px; }
+      .login-box label { display: block; margin-bottom: 16px; }
+      .login-box label span { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+      .login-box input { width: 100%; padding: 10px 12px; border: 1px solid #cbd7e4; border-radius: 6px; font-size: 14px; }
+      .login-box .error { color: #ef4444; font-size: 13px; margin-top: 8px; }
+      .login-box button { width: 100%; padding: 12px; border: none; border-radius: 6px; background: var(--blue); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+      .login-box button:hover { background: var(--blue-dark); }
+      .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .data-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 12px; text-transform: uppercase; }
+      .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .data-table tr:hover td { background: #f8fafc; }
+      .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; background: #eaf3ff; color: var(--blue-dark); }
+      .empty { text-align: center; padding: 48px; color: var(--muted); }
+      .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+      .topbar h1 { margin: 0; font-size: 22px; }
+      .topbar button { padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; font-size: 13px; }
+      @media (max-width: 680px) {
+        .data-table { font-size: 12px; }
+        .data-table th, .data-table td { padding: 8px 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-wrap">
+      <div id="loginView" class="login-box">
+        <h2>管理员登录</h2>
+        <label><span>用户名</span><input id="username" type="text" autocomplete="username" /></label>
+        <label><span>密码</span><input id="password" type="password" autocomplete="current-password" /></label>
+        <button id="loginBtn" type="button">登录</button>
+        <p class="error" id="loginError"></p>
+      </div>
+      <div id="dataView" style="display:none">
+        <div class="topbar">
+          <h1>入库申请列表</h1>
+          <button id="logoutBtn">退出登录</button>
+        </div>
+        <table class="data-table" id="dataTable">
+          <thead><tr><th>ID</th><th>类型</th><th>联系人</th><th>公司/项目</th><th>联系方式</th><th>描述</th><th>附件</th><th>提交时间</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <p class="empty" id="emptyMsg" style="display:none">暂无申请数据</p>
+      </div>
+    </div>
+    <script>
+      const API = "http://localhost:3001";
+      const loginView = document.getElementById("loginView");
+      const dataView = document.getElementById("dataView");
+      const loginBtn = document.getElementById("loginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const loginError = document.getElementById("loginError");
+      const tableBody = document.getElementById("tableBody");
+      const emptyMsg = document.getElementById("emptyMsg");
+
+      function showData() {
+        loginView.style.display = "none";
+        dataView.style.display = "block";
+        loadData();
+      }
+
+      async function loadData() {
+        const token = localStorage.getItem("admin_token");
+        try {
+          const resp = await fetch(API + "/api/applications", {
+            headers: { "Authorization": "Bearer " + token }
+          });
+          if (resp.status === 401) { logout(); return; }
+          const result = await resp.json();
+          if (!result.success || !result.data.length) {
+            emptyMsg.style.display = "block";
+            return;
+          }
+          tableBody.innerHTML = result.data.map(r =>
+            "<tr>" +
+              "<td>" + r.id + "</td>" +
+              "<td><span class='badge'>" + r.type + "</span></td>" +
+              "<td>" + r.name + "</td>" +
+              "<td>" + r.company + "</td>" +
+              "<td>" + r.contact + "</td>" +
+              "<td>" + (r.message || "-") + "</td>" +
+              "<td>" + (r.files.length ? r.files.length + " 个" : "无") + "</td>" +
+              "<td>" + new Date(r.created_at).toLocaleString("zh-CN") + "</td>" +
+            "</tr>"
+          ).join("");
+        } catch (e) {
+          loginError.textContent = "加载失败，请重试";
+        }
+      }
+
+      loginBtn.addEventListener("click", async () => {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+        loginError.textContent = "";
+        if (!username || !password) { loginError.textContent = "请输入用户名和密码"; return; }
+        try {
+          const resp = await fetch(API + "/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+          const result = await resp.json();
+          if (result.success) {
+            localStorage.setItem("admin_token", result.token);
+            showData();
+          } else {
+            loginError.textContent = result.error;
+          }
+        } catch (e) {
+          loginError.textContent = "登录失败，请重试";
+        }
+      });
+
+      document.getElementById("password").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") loginBtn.click();
+      });
+
+      function logout() {
+        localStorage.removeItem("admin_token");
+        loginView.style.display = "block";
+        dataView.style.display = "none";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+      }
+
+      logoutBtn.addEventListener("click", logout);
+
+      if (localStorage.getItem("admin_token")) showData();
+    </script>
+  </body>
+</html>
