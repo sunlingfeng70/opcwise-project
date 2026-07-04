@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OPCWise 开发者页面索引 — 内容管理与页面清单。" />
+    <title>页面 Harness｜OPCWise Dev</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .harness-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+      .harness-filters button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--muted); }
+      .harness-filters button.active { color: #fff; background: var(--blue); border-color: var(--blue); }
+      .harness-group { margin-bottom: 32px; }
+      .harness-group h2 { font-size: 20px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+      .harness-group h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
+      .harness-group > p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+      .harness-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .harness-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+      .harness-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .harness-table tr:hover td { background: #f8fafc; }
+      .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+      .badge-l1 { background: #102033; color: #fff; }
+      .badge-l2 { background: var(--blue); color: #fff; }
+      .badge-l3 { background: #eaf3ff; color: var(--blue-dark); }
+      .badge-l4 { background: #f1f5f9; color: #33465d; }
+      .badge-form { background: #fef3c7; color: #92400e; }
+      .page-link { font-weight: 700; color: var(--blue-dark); }
+      .page-link:hover { text-decoration: underline; }
+      .path-label { color: var(--muted); font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; }
+      .desc-label { color: var(--muted); font-size: 13px; line-height: 1.5; }
+      .harness-summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 32px; }
+      .harness-summary div { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-align: center; }
+      .harness-summary strong { display: block; font-size: 28px; line-height: 1.2; }
+      .harness-summary span { font-size: 13px; color: var(--muted); }
+      @media (max-width: 700px) {
+        .harness-table thead { display: none; }
+        .harness-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+        .harness-table td { display: block; padding: 2px 0; border: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="OPCWise 首页"><span class="brand-mark">OW</span><span><strong>OPCWise</strong><small>AI产业智汇平台</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../studio/">创业工场</a><a href="../companies/">创业档案</a><a href="../services/">孵化服务</a><a href="../leads/">商务对接</a><a href="../capital/">资本合作</a><a href="../cases/">案例中心</a><a href="../insights/">资讯活动</a><a href="https://ai-opc.opcwise.com" target="_blank" rel="noreferrer">AI·OPC大会</a><a href="../join/" class="nav-button">申请入库</a>
+      </nav>
+    </header>
+    <main class="page-main">
+      <section class="page-hero compact">
+        <div class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>开发者页面索引</span></div>
+        <p class="eyebrow">Development Harness</p>
+        <h1>OPCWise 页面内容管理</h1>
+        <p>全站 25 个 HTML 页面的目录清单与状态追踪，按栏目分组展示层次关系。</p>
+      </section>
+      <section class="content-band">
+        <div class="harness-summary">
+          <div><strong>25</strong><span>页面总数</span></div>
+          <div><strong>8</strong><span>一级栏目</span></div>
+          <div><strong>8</strong><span>L2 栏目页</span></div>
+          <div><strong>7</strong><span>L3 详情页</span></div>
+          <div><strong>5</strong><span>L4 深度页</span></div>
+          <div><strong>5</strong><span>表单/工具页</span></div>
+        </div>
+
+        <div class="harness-group">
+          <h2>🏠 首页 <small>Level 1 · 品牌入口</small></h2>
+          <p>YC 红白设计风格，主体内容由 <code>body.yc-home</code> 控制，导航不含"案例中心"。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l1">L1</span></td>
+                <td><a class="page-link" href="../index.html">首页 — OPCWise</a></td>
+                <td class="path-label">/index.html</td>
+                <td class="desc-label">品牌首页，hero + proof + 流程 + 项目 + 证言 + 资讯 + 申请</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>🏗️ 创业工场 <small>Venture Studio · L2</small></h2>
+          <p>平台核心价值说明页，展示发现→档案→服务→连接→成长全链路。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../studio/">创业工场</a></td>
+                <td class="path-label">/studio/index.html</td>
+                <td class="desc-label">完整打印版：内容板块齐全，带 side-panel 和 flow-line</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>📋 创业档案 <small>Companies · L2</small></h2>
+          <p>OPC 创业者与项目数据库，含项目详情样板和深度案例。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../companies/">创业档案</a></td>
+                <td class="path-label">/companies/index.html</td>
+                <td class="desc-label">目录页：项目卡片 + 筛选 + 档案字段说明</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l3">L3</span></td>
+                <td><a class="page-link" href="../companies/ai-solution.html">智造数据集成服务</a></td>
+                <td class="path-label">/companies/ai-solution.html</td>
+                <td class="desc-label">项目详情样板：能力、主营业务、合作诉求</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l4">L4</span></td>
+                <td><a class="page-link" href="../companies/ai-solution/case-data-hub.html">项目深度案例</a></td>
+                <td class="path-label">/companies/ai-solution/case-data-hub.html</td>
+                <td class="desc-label">四级深度内容：证据、过程、交付记录</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>🔧 孵化服务 <small>Services · L2</small></h2>
+          <p>服务目录与方案详情，含交付清单深度页。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../services/">孵化服务</a></td>
+                <td class="path-label">/services/index.html</td>
+                <td class="desc-label">服务分类 + 筛选 + 标准卡片</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l3">L3</span></td>
+                <td><a class="page-link" href="../services/industrial-ai.html">工业数据智能分析</a></td>
+                <td class="path-label">/services/industrial-ai.html</td>
+                <td class="desc-label">方案详情：适用场景、核心模块、对接方式</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l4">L4</span></td>
+                <td><a class="page-link" href="../services/industrial-ai/spec.html">方案交付清单</a></td>
+                <td class="path-label">/services/industrial-ai/spec.html</td>
+                <td class="desc-label">两阶段交付物与验收建议</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>🤝 商务对接 <small>Leads · L2</small></h2>
+          <p>供需撮合核心模块，含发布表单、商机样板和运营流程。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../leads/">商务对接</a></td>
+                <td class="path-label">/leads/index.html</td>
+                <td class="desc-label">对接机制 + 商机类型 + 公开商机 + 流程</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l3">L3</span></td>
+                <td><a class="page-link" href="../leads/publish.html">发布合作需求</a></td>
+                <td class="path-label">/leads/publish.html</td>
+                <td class="desc-label">表单页：需求类型、预算、联系人、描述</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l3">L3</span></td>
+                <td><a class="page-link" href="../leads/project-need.html">制造企业数据智能需求</a></td>
+                <td class="path-label">/leads/project-need.html</td>
+                <td class="desc-label">商机详情样板：需求摘要、对接条件、处理方式</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l4">L4</span></td>
+                <td><a class="page-link" href="../leads/project-need/matching-workflow.html">项目验证匹配流程</a></td>
+                <td class="path-label">/leads/project-need/matching-workflow.html</td>
+                <td class="desc-label">运营流程：需求确认→标签匹配→跟进→档案更新</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>💰 资本合作 <small>Capital · L2</small></h2>
+          <p>融资辅导、产业资源、机构连接入口。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../capital/">资本合作</a></td>
+                <td class="path-label">/capital/index.html</td>
+                <td class="desc-label">资源协同 + 合作方向 + 流程 + side-panel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>📚 案例中心 <small>Cases · L2</small></h2>
+          <p>信任资产沉淀，首页导航不展示此栏目。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../cases/">案例中心</a></td>
+                <td class="path-label">/cases/index.html</td>
+                <td class="desc-label">成长案例 + 孵化合作 + 活动回流卡片</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l3">L3</span></td>
+                <td><a class="page-link" href="../cases/manufacturing-data.html">制造企业数据中台试点</a></td>
+                <td class="path-label">/cases/manufacturing-data.html</td>
+                <td class="desc-label">案例详情：背景、方案、平台价值</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l4">L4</span></td>
+                <td><a class="page-link" href="../cases/manufacturing-data/results.html">案例成果拆解</a></td>
+                <td class="path-label">/cases/manufacturing-data/results.html</td>
+                <td class="desc-label">阶段成果、平台沉淀、可复制经验</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>📰 资讯活动 <small>Insights · L2</small></h2>
+          <p>内容运营与活动回流，含行业观察与建设清单。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../insights/">资讯活动</a></td>
+                <td class="path-label">/insights/index.html</td>
+                <td class="desc-label">行业观察 + 活动交流 + 专家观点卡片</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l3">L3</span></td>
+                <td><a class="page-link" href="../insights/opc-b2b-trends.html">为什么先做创业者数据库</a></td>
+                <td class="path-label">/insights/opc-b2b-trends.html</td>
+                <td class="desc-label">行业观察文章，含 side-panel</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l4">L4</span></td>
+                <td><a class="page-link" href="../insights/opc-b2b-trends/checklist.html">创业数据库建设清单</a></td>
+                <td class="path-label">/insights/opc-b2b-trends/checklist.html</td>
+                <td class="desc-label">页面清单 + 运营清单</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>🛠️ 工具与辅助页</h2>
+          <p>表单、目录、说明等非栏目页。</p>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-form">Form</span></td>
+                <td><a class="page-link" href="../join/">申请入库</a></td>
+                <td class="path-label">/join/index.html</td>
+                <td class="desc-label">核心转化表单：创业档案入库 / 项目孵化 / 资本合作</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-form">Form</span></td>
+                <td><a class="page-link" href="../contact/">联系我们</a></td>
+                <td class="path-label">/contact/index.html</td>
+                <td class="desc-label">通用表单：入库 / 商务 / 资本 / 内容 / 活动</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../experts/">专家智库</a></td>
+                <td class="path-label">/experts/index.html</td>
+                <td class="desc-label">专家目录：顾问网络 + 服务方式 + 内容共建</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l3">L3</span></td>
+                <td><a class="page-link" href="../experts/consultant-network.html">产业顾问网络</a></td>
+                <td class="path-label">/experts/consultant-network.html</td>
+                <td class="desc-label">服务范围、参与方式</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../about/">关于我们</a></td>
+                <td class="path-label">/about/index.html</td>
+                <td class="desc-label">平台定位 + 生态路径说明</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-l2">L2</span></td>
+                <td><a class="page-link" href="../sitemap/">站点地图</a></td>
+                <td class="path-label">/sitemap/index.html</td>
+                <td class="desc-label">面向用户的完整页面索引</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="harness-group">
+          <h2>🔗 外部站点</h2>
+          <table class="harness-table">
+            <thead><tr><th>Level</th><th>页面</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-l2">Ext</span></td>
+                <td><a class="page-link" href="https://ai-opc.opcwise.com" target="_blank" rel="noreferrer">AI·OPC 创业者大会</a></td>
+                <td class="path-label">ai-opc.opcwise.com</td>
+                <td class="desc-label">独立子站点，主站负责导流与线索回流</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div><strong>OPCWise</strong><p>AI产业智汇平台｜创业者发现与轻孵化系统</p></div>
+      <div class="footer-links"><a href="../sitemap/">站点地图</a><a href="mailto:hello@opcwise.com">联系开发</a></div>
+    </footer>
+    <script src="../script.js"></script>
+  </body>
+</html>

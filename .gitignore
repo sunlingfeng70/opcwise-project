@@ -1,0 +1,7 @@
+api/node_modules/
+api/uploads/*
+!api/uploads/.gitkeep
+api/data.db
+api/data.db-journal
+.DS_Store
+*.log
