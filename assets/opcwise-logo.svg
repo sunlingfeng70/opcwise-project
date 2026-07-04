@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="190" viewBox="0 0 980 190" role="img" aria-labelledby="title desc">
+  <title id="title">OPCWise</title>
+  <desc id="desc">OPCWise AI industry intelligence platform logo</desc>
+  <defs>
+    <linearGradient id="blue" x1="20" y1="10" x2="118" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1657ff"/>
+      <stop offset="1" stop-color="#004cff"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="104" y1="76" x2="156" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#10b9df"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(40 30) scale(.9)">
+    <path fill="url(#blue)" d="M36 18C36 8.1 44.1 0 54 0h48c9.9 0 18 8.1 18 18v48c0 9.9-8.1 18-18 18H54c-9.9 0-18-8.1-18-18V18Zm24 8v32h34V26H60Z"/>
+    <path fill="url(#blue)" d="M0 42c0-9.9 8.1-18 18-18h24v24H24v34h34V66h24v24c0 9.9-8.1 18-18 18H18c-9.9 0-18-8.1-18-18V42Z"/>
+    <path fill="url(#blue)" d="M94 24h40c9.9 0 18 8.1 18 18v46c0 9.9-8.1 18-18 18h-22V82h16V48H94V24Z"/>
+    <path fill="url(#cyan)" d="M112 82h40v24h-16v18c0 4.4-3.6 8-8 8h-16V82Z"/>
+  </g>
+  <text x="250" y="92" fill="#080d10" font-family="Satoshi, Inter, Arial, sans-serif" font-size="58" font-weight="300" letter-spacing="18">OPCWISE</text>
+  <rect x="878" y="46" width="48" height="6" rx="3" fill="#1657ff"/>
+  <text x="253" y="132" fill="#81868d" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" letter-spacing="8">AI INDUSTRY INTELLIGENCE PLATFORM</text>
+  <text x="253" y="164" fill="#080d10" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" letter-spacing="8">AI产业智汇平台</text>
+</svg>
