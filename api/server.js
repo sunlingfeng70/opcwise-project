@@ -13,6 +13,20 @@ const tokens = new Set();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+function validateContact(value) {
+  if (value.length > 100) return '联系方式不能超过100个字符';
+  const digits = value.replace(/[^0-9]/g, '');
+  if (/^\d+$/.test(value.replace(/[\s\-+()]/g, '')) && digits.length > 15) return '电话号码不能超过15位';
+  if (/^\d+$/.test(value.replace(/[\s\-+()]/g, '')) && digits.length < 7 && digits.length > 0) return '电话号码不能少于7位';
+  if (value.includes('@')) {
+    if (value.length > 254) return '邮箱地址不能超过254个字符';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return '邮箱格式不正确';
+  }
+  if (/^\s*1\d{10}\s*$/.test(value)) return;
+  if (/^1\d{9,14}$/.test(value.replace(/\s/g, '')) && value.replace(/\s/g, '').length !== 11) return '国内手机号应为11位';
+  return null;
+}
+
 const ALLOWED_TYPES = new Set([
   'application/pdf',
   'application/msword',
@@ -82,6 +96,10 @@ app.post('/api/apply', upload.array('files', 5), (req, res) => {
     const { type, name, company, contact, message } = req.body;
     if (!type || !name || !contact) {
       return res.status(400).json({ success: false, error: '请填写所有必填字段' });
+    }
+    const contactErr = validateContact(contact);
+    if (contactErr) {
+      return res.status(400).json({ success: false, error: contactErr });
     }
     const files = (req.files || []).map(f => f.filename);
     const stmt = db.prepare(

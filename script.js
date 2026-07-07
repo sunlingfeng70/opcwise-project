@@ -50,11 +50,31 @@ if (toggle && nav) {
   });
 }
 
+function validateContact(value) {
+  if (value.length > 100) return "联系方式不能超过100个字符";
+  if (/^\d{7,}$/.test(value.replace(/[^0-9]/g, "")) && value.replace(/[^0-9]/g, "").length > 15) return "电话号码不能超过15位";
+  if (/^\d{7,}$/.test(value.replace(/[^0-9]/g, "")) && value.replace(/[^0-9]/g, "").length < 7) return "电话号码不能少于7位";
+  if (value.includes("@")) {
+    if (value.length > 254) return "邮箱地址不能超过254个字符";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "邮箱格式不正确";
+  }
+  if (/^1\d{10}$/.test(value.replace(/\s/g, ""))) return; // valid Chinese phone
+  if (/^1\d{9,14}$/.test(value.replace(/\s/g, "")) && value.replace(/\s/g, "").length !== 11) return "国内手机号应为11位";
+  return null;
+}
+
 if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const note = form.querySelector(".form-note");
     const formData = new FormData(form);
+
+    const contact = formData.get("contact") || "";
+    const contactErr = validateContact(contact);
+    if (contactErr) {
+      if (note) { note.textContent = contactErr; note.style.color = "#ef4444"; }
+      return;
+    }
 
     try {
       const resp = await fetch(API_BASE + "/api/apply", {
