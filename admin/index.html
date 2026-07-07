@@ -45,6 +45,7 @@
           <h1>入库申请列表</h1>
           <button id="logoutBtn">退出登录</button>
         </div>
+        <p class="error" id="dataError" style="display:none"></p>
         <table class="data-table" id="dataTable">
           <thead><tr><th>ID</th><th>类型</th><th>联系人</th><th>公司/项目</th><th>联系方式</th><th>描述</th><th>附件</th><th>提交时间</th></tr></thead>
           <tbody id="tableBody"></tbody>
@@ -53,7 +54,7 @@
       </div>
     </div>
     <script>
-      const API = "http://localhost:3001";
+      const API = window.API_BASE || "http://8.152.223.119:3001";
       const loginView = document.getElementById("loginView");
       const dataView = document.getElementById("dataView");
       const loginBtn = document.getElementById("loginBtn");
@@ -61,6 +62,7 @@
       const loginError = document.getElementById("loginError");
       const tableBody = document.getElementById("tableBody");
       const emptyMsg = document.getElementById("emptyMsg");
+      const dataError = document.getElementById("dataError");
 
       function showData() {
         loginView.style.display = "none";
@@ -70,6 +72,7 @@
 
       async function loadData() {
         const token = localStorage.getItem("admin_token");
+        dataError.style.display = "none";
         try {
           const resp = await fetch(API + "/api/applications", {
             headers: { "Authorization": "Bearer " + token }
@@ -93,7 +96,8 @@
             "</tr>"
           ).join("");
         } catch (e) {
-          loginError.textContent = "加载失败，请重试";
+          dataError.style.display = "block";
+          dataError.textContent = "加载失败，请重试";
         }
       }
 

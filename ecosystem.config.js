@@ -13,6 +13,7 @@ module.exports = {
       watch: ['./api'],
       env: {
         NODE_ENV: 'production',
+        CORS_ORIGINS: 'http://8.152.223.119',
       },
     },
   ],

@@ -2,6 +2,7 @@ const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
 const form = document.querySelector("#leadForm");
 const brand = document.querySelector(".brand");
+const API_BASE = window.API_BASE || 'http://8.152.223.119:3001';
 
 if (brand instanceof HTMLAnchorElement) {
   const siteRoot = new URL(".", brand.href);
@@ -56,7 +57,7 @@ if (form) {
     const formData = new FormData(form);
 
     try {
-      const resp = await fetch("http://localhost:3001/api/apply", {
+      const resp = await fetch(API_BASE + "/api/apply", {
         method: "POST",
         body: formData
       });

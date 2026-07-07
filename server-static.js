@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 8080;
+const PORT = 80;
 const ROOT = __dirname;
 
 const MIME = {
@@ -38,4 +38,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': stat.size });
     fs.createReadStream(filePath).pipe(res);
   });
-}).listen(PORT, () => console.log(`Static server on http://localhost:${PORT}`));
+}).listen(PORT, '0.0.0.0', () => console.log(`Static server on http://0.0.0.0:${PORT}`));

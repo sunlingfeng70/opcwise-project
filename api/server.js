@@ -6,9 +6,12 @@ const db = require('./db');
 
 const app = express();
 const PORT = 3001;
-const ADMIN_USER = 'admin';
-const ADMIN_PASS = 'opcwise2024';
+const ADMIN_USER = process.env.ADMIN_USER || 'admin';
+const ADMIN_PASS = process.env.ADMIN_PASS || 'opcwise2024';
 const tokens = new Set();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 const ALLOWED_TYPES = new Set([
   'application/pdf',
@@ -27,12 +30,15 @@ const ALLOWED_TYPES = new Set([
   'application/zip'
 ]);
 
-const ALLOWED_ORIGINS = ['http://localhost:8080', 'http://localhost:3000', 'http://127.0.0.1:8080'];
+const DEV_ORIGIN_PATTERNS = [/^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
 
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin || ALLOWED_ORIGINS.includes(origin)) cb(null, true);
-    else cb(new Error('Not allowed by CORS'));
+    if (!origin) return cb(null, true);
+    if (DEV_ORIGIN_PATTERNS.some(p => p.test(origin))) return cb(null, true);
+    const envOrigins = (process.env.CORS_ORIGINS || '').split(',').filter(Boolean);
+    if (envOrigins.includes(origin)) return cb(null, true);
+    cb(new Error('Not allowed by CORS'));
   }
 }));
 
@@ -100,6 +106,11 @@ app.get('/api/applications', requireAuth, (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`API running on http://localhost:${PORT}`);
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ success: false, error: err.message || '提交失败，请稍后重试' });
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`API running on http://0.0.0.0:${PORT}`);
 });
